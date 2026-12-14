@@ -6,13 +6,13 @@
     "annotations.py": "8a8396f2b414ad2dd007379245865a1958e2b38321b3d48c0d7dc66a05f0b438",
     "episodes.template.csv": "832cdee10b95d9ee47c8c2ebbfb25789e462cd596c498d508b73bf04ad99d717",
     "metrics.py": "fb2c10b8b4d473ab7c2a2bbe65c5a9d4f731e1582e9e4ee08d0868cb584b4445",
-    "protocol.json": "4b88498d5b7822ca42c83dea7d47c6c4540a8710f8633e1778d262ed19aabd31",
+    "protocol.json": "56988336a45cb89034b786be9069f495df461f03018b45187dccdd2c7d30fe6c",
     "protocol.py": "54870fd91ad3567e64af9c0052c138a9b0ec3c412e65e33cc546ac6847f4b9b3",
     "scoring_cli.py": "53c4d31f44a5e051e7b442569b8ba0a28df264d0750be6b7a5d5b9ca14f4b069",
     "tests/test_paper_metrics.py": "60838812003adecb672e6c280d3f570f8f1a67b7d2c06367b2b78d714aad1d90"
   },
   "historical_episode_artifacts_included": false,
-  "paper_sha256": "2b854dbb0c11e57e5b809d08345c673a9c5fb026604a9c0e3edde4a3ce7cfc67",
+  "paper_sha256": "90845ec48581a91b3103d8f2cec47458138e1e74c27fae8e81717f2d032e5178",
   "schema": "tower-paper-reference-manifest-v1",
   "version": "1.1.0"
 }
