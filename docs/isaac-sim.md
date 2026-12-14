@@ -1,6 +1,6 @@
 # Isaac Sim GPU setup
 
-The supported benchmark runtime is **Isaac Sim 6.1 / benchmark 2026.11**.
+The supported benchmark runtime is **Isaac Sim 6.1 / benchmark revision 2026.11.1**.
 Use Linux x86_64, an NVIDIA RTX GPU, Python 3.12 for Isaac, and the separately
 provisioned IK environment. The Python 3.11/3.12 CPU workspace supports CI and
 API development; its reference backend does not model tower contacts or task

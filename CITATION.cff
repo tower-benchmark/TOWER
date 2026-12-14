@@ -9,7 +9,7 @@ authors:
     affiliation: "AFFILIATION PENDING" # TODO(owner): supply software author affiliations.
 preferred-citation:
   type: article
-  title: "TOWER: Benchmarking Bimanual Manipulation Across Simulation and Reality"
+  title: "TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation"
   year: 2026
   authors:
     - family-names: "AUTHOR NAME PENDING" # TODO(owner): supply manuscript authors in order.

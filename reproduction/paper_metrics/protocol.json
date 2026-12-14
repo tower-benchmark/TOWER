@@ -1,7 +1,7 @@
 {
   "schema": "tower-paper-protocol-v1",
-  "paper_sha256": "0cb416efeb7f7810a156b7e64b0fe96156b48291ebf68f16df3e5a07f3aef972",
-  "paper_title": "TOWER: Benchmarking Bimanual Manipulation Across Simulation and Reality",
+  "paper_sha256": "90845ec48581a91b3103d8f2cec47458138e1e74c27fae8e81717f2d032e5178",
+  "paper_title": "TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation",
   "source": "TOWER manuscript (2026); Sections 3.3, 4.1, Appendices A, B, D, G, I",
   "duration_limit_seconds": 420,
   "execution_prefix": 16,
