@@ -1,18 +1,18 @@
 {
   "files_sha256": {
-    "README.md": "d2cb8f971b4792b5bdb7e999957dadcee2ef33773c04fccb3a876f73e3f7f174",
-    "__init__.py": "5595fd723a70ef24ec874618092cd62b22290f8764696c040a49b6cbadd8c59c",
-    "__main__.py": "70b1d025ee9a22cd58589a573431c8574e6b8321be3d15e4bad97a09e03d6ca1",
+    "README.md": "b567c15f1a050a54f7813f77863fc3c32fd9f46d47e998f6203a90996dd42deb",
+    "__init__.py": "9ecc0d10e61c6ac4b22243e5242585520fa6d02b8a83d056a40324d65c6e2a12",
+    "__main__.py": "51d9a56410ee37ed9c7c5de37aed7355237d33aeed66e77459a47f8c12792fc1",
     "annotations.py": "8a8396f2b414ad2dd007379245865a1958e2b38321b3d48c0d7dc66a05f0b438",
     "episodes.template.csv": "832cdee10b95d9ee47c8c2ebbfb25789e462cd596c498d508b73bf04ad99d717",
-    "metrics.py": "d5ea22c133377a9d9e52891767b2c51683d2ca74366e329e1f96e148ccc62204",
-    "protocol.json": "0fe0be009df5a11bcb912ad10d06efb9e865d4df921fafcd756f2815a4c9d471",
-    "protocol.py": "a4a8d36c7798c1ecc7aa437a6c4ae8c099846c374bbfc55c2731b44dac49f5f4",
+    "metrics.py": "fb2c10b8b4d473ab7c2a2bbe65c5a9d4f731e1582e9e4ee08d0868cb584b4445",
+    "protocol.json": "4b88498d5b7822ca42c83dea7d47c6c4540a8710f8633e1778d262ed19aabd31",
+    "protocol.py": "54870fd91ad3567e64af9c0052c138a9b0ec3c412e65e33cc546ac6847f4b9b3",
     "scoring_cli.py": "53c4d31f44a5e051e7b442569b8ba0a28df264d0750be6b7a5d5b9ca14f4b069",
-    "tests/test_paper_metrics.py": "904dd4f3916737b656798bc67004dddb49a05ae9ac4b0e85325007b919f54914"
+    "tests/test_paper_metrics.py": "60838812003adecb672e6c280d3f570f8f1a67b7d2c06367b2b78d714aad1d90"
   },
   "historical_episode_artifacts_included": false,
-  "paper_sha256": "0cb416efeb7f7810a156b7e64b0fe96156b48291ebf68f16df3e5a07f3aef972",
+  "paper_sha256": "2b854dbb0c11e57e5b809d08345c673a9c5fb026604a9c0e3edde4a3ce7cfc67",
   "schema": "tower-paper-reference-manifest-v1",
-  "version": "1.0.3"
+  "version": "1.1.0"
 }

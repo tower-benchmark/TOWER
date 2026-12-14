@@ -1,8 +1,9 @@
 # Paper metric reference
 
 This standard-library Python reference implements the human-label calculations
-in the 2026 manuscript, *TOWER: Benchmarking Bimanual Manipulation Across
-Simulation and Reality*, Sections 3.3/4.1 and Appendices A, B, G and I. The
+in the 2026 manuscript, *TOWER: A Physically Grounded Benchmark for
+Contact-Rich, Long-Horizon Bimanual Manipulation*, Sections 3.3/4.1 and
+Appendices A, B, G and I. The
 manuscript SHA-256 is pinned in `protocol.json`. `manifest.json` pins this
 reference's version, implementation, protocol, documentation, and CSV schema.
 Python 3.11 is the repository's supported interpreter.
@@ -78,7 +79,7 @@ match your archival identities. UTF-8 CSV follows these rules:
 | `s` | Binary terminal task success, 0 or 1 |
 | `g`, `p` | Successful planned G and P operations, nonnegative integers |
 | `d` | Disturbed non-target block-occurrences, nonnegative integer; no upper cap |
-| `planned_g`, `planned_p` | Exact Table 4 counts above |
+| `planned_g`, `planned_p` | Exact Table 6 counts above |
 | `annotation_status` | `agreed` or `adjudicated` for final human labels |
 | `episode_artifact` | Unique video/trajectory/annotation evidence locator per domain |
 | `checkpoint_artifact` | Domain-specific checkpoint identity or manifest locator |
@@ -103,8 +104,8 @@ acquisition, pushes, tool return, and block transfers as separate planned units.
 A/B/C/F placements must remain stable for 10 seconds after release; D must remain
 in its slot for at least 10 seconds. C's restacking height tolerance is ±15 mm.
 Orientation, spacing, insertion, protrusion, tool return and E's prescribed
-push displacement/end state are judged from video as specified in Table 5.
-Apply Table 5's visual criteria where no numerical tolerance is specified.
+push displacement/end state are judged from video as specified in Table 7.
+Apply Table 7's visual criteria where no numerical tolerance is specified.
 
 For each started operation, count each non-target block whose center translation
 is **greater than 10 mm** once. Exclude the current operation's prescribed target
@@ -136,9 +137,9 @@ Each configuration sums counts before division:
 
 A zero denominator or any missing required value yields null/blank, never zero
 or complete-case deletion. `summary.json` stores rates as fractions;
-`tables-14-17.csv` displays TSR/GSR/PSR/LHPR as percentages and leaves ODR unscaled.
+`tables-18-21.csv` displays TSR/GSR/PSR/LHPR as percentages and leaves ODR unscaled.
 It also includes mean and **sample** SD (n−1 divisor) of s, g, p, C, d.
-`table-2-pooled-odr.csv` pools numerators and denominators across twelve
+`table-3-pooled-odr.csv` pools numerators and denominators across twelve
 configurations; it does not average task ratios. Lower ODR ranks first; equal
 values share a rank, and rankings require all four policy values.
 
@@ -151,22 +152,24 @@ configurations (equations 15–16). A SIM tie can disagree in only one direction
 a REAL tie has zero margin. Zero-variance Pearson and zero-denominator CCC are
 unavailable.
 
-## Source ratings and Table 7
+## Source ratings and Table 9
 
 `source-ratings.jsonl` contains one JSON object per annotator and episode, with
 all five identity fields (numeric `layers`), `annotator`, and numeric `s`, `g`,
-`p`; optional `d` is retained only as input validation. Do not supply adjudicated
-labels as independent source ratings. Duplicate episode/annotator pairs fail.
-Select the first two annotators in Unicode name order before inspecting scores.
-Agreement is exact equality of s, g, p, and (g+p)/planned length.
+`p`, `d`. Do not supply adjudicated labels as independent source ratings.
+Duplicate episode/annotator pairs fail. Select the first two annotators in
+Unicode name order before inspecting scores. For `s`, `g`, `p`, and
+`(g+p)/planned` (LHPR), agreement requires exact equality; disturbance
+agreement holds when `|d_1 - d_2| <= 2` (Appendix B.2, Table 9).
 
-The reference first checks all ten eligible Task A episodes per policy/layer/domain
-(80 per domain), then samples five per group without replacement with seed 42.
-Every group must have two complete selected source ratings per episode before
-the shared RNG is used. An incomplete population yields unavailable agreement
-with the affected group counts. The reference freezes a sort/RNG traversal in
-`metrics.py` and exports selected identities and annotator pairs for comparison
-with the archived Table 7 sample.
+The reference checks all 960 evaluated episodes across Tasks A–F (ten valid
+episodes per policy/task/layer/domain group, i.e., 80 REAL and 80 SIM episodes
+per task and 480 per domain overall). Every group must have two complete
+selected source ratings per valid episode; an incomplete population yields
+unavailable agreement with the affected group counts. `table-9-source-agreement.json`
+exports the 960 paired episode comparisons, per-task REAL/SIM/combined summaries,
+and overall REAL/SIM/combined summaries. `metrics.legacy_task_a_sample_agreement`
+preserves the earlier seed-42 80-episode Task A sampler for archival comparisons.
 
 ## Release runner versus paper reference
 
