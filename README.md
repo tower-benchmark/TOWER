@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/assets/tower-logo-v1.png" alt="TOWER" width="720" />
 
-  <h1>TOWER: Benchmarking Bimanual Manipulation across Simulation and Reality</h1>
+  <h1>TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation</h1>
   <p>Long-horizon tower manipulation, from atomic actions to coordinated bimanual tasks.</p>
 
   <p>
@@ -156,7 +156,7 @@ hf-assets/                  Legacy asset manifest and notices
 
 ## Paper
 
-**TOWER: Benchmarking Bimanual Manipulation across Simulation and Reality**. Preprint link forthcoming.
+**TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation**. Preprint link forthcoming.
 
 The paper's SIM results used its own evaluation harness, which is not part of this distribution. The [paper metrics reference](reproduction/paper_metrics) provides the metric implementation. Label paper results and public-benchmark results separately: physical scene equivalence alone does not establish equivalence of policies or evaluation protocols. See the [reproduction guidance](docs/reproduce/benchmark-2026.11.md).
 
