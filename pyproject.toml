@@ -32,7 +32,7 @@ dev = [
   "pyright>=1.1",
   "websockets>=15,<18",
   "h5py>=3.11,<4",
-  "av>=14,<17",
+  "av>=14,<19",
   "opencv-python-headless>=4.10,<4.12",
   "pillow>=10,<13",
   "usd-core==26.11",
