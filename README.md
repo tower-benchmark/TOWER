@@ -1,8 +1,36 @@
 <div align="center">
-  <img src="docs/assets/tower-logo-v1.png" alt="TOWER" width="720" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/tower-logo-white.png" />
+    <img src="docs/assets/tower-logo-v1.png" alt="TOWER" width="460" />
+  </picture>
 
   <h1>TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation</h1>
-  <p>Long-horizon tower manipulation, from atomic actions to coordinated bimanual tasks.</p>
+  <p>
+    Chak-Wing&nbsp;Mak<sup>1,3,*</sup>,
+    Zewen&nbsp;Yang<sup>1,3,*</sup>,
+    Xiaojie&nbsp;Zhang<sup>2,*,†</sup>,
+    Guanyu&nbsp;Zhu<sup>3</sup>,
+    Yuhan&nbsp;Rui<sup>3</sup>,<br>
+    Yu-Kai&nbsp;Wang<sup>1</sup>,
+    Yinyu&nbsp;Wu<sup>1</sup>,
+    Chuyao&nbsp;Fu<sup>3</sup>,
+    Kuangzhi&nbsp;Ge<sup>3</sup>,
+    Shengjie&nbsp;Gao<sup>3</sup>,<br>
+    Kevin&nbsp;Zhang<sup>1,3</sup>,
+    Xiaowei&nbsp;Chi<sup>3</sup>,
+    Yike&nbsp;Guo<sup>2</sup>,
+    Sirui&nbsp;Han<sup>2,‡</sup>,
+    Shanghang&nbsp;Zhang<sup>1,‡</sup>
+  </p>
+  <p>
+    <sup>1</sup>State Key Laboratory of Multimedia Information Processing, School of Computer Science, Peking University<br>
+    <sup>2</sup>The Hong Kong University of Science and Technology &nbsp;·&nbsp;
+    <sup>3</sup>Muka&nbsp;Robotics<br>
+    <sub>*&nbsp;Equal&nbsp;contribution &nbsp;·&nbsp; †&nbsp;Project&nbsp;leader &nbsp;·&nbsp; ‡&nbsp;Corresponding&nbsp;authors</sub>
+  </p>
+  <p>
+    <img src="docs/assets/tower-institutions.png" width="370" alt="Peking University, The Hong Kong University of Science and Technology, and Muka Robotics" />
+  </p>
 
   <p>
     <a href="https://arxiv.org/abs/2612.47800">arXiv</a> ·
