@@ -1,10 +1,10 @@
 # Paper metric reference
 
 This standard-library Python reference implements the human-label calculations
-in the 2026 manuscript, *TOWER: A Physically Grounded Benchmark for
-Contact-Rich, Long-Horizon Bimanual Manipulation*, Sections 3.3/4.1 and
-Appendices A, B, G and I. The
-manuscript SHA-256 is pinned in `protocol.json`. `manifest.json` pins this
+in [*TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation*](https://arxiv.org/abs/2612.47800),
+Sections 3.3/4.1 and Appendices A, B, G and I. The SHA-256 of the
+[arXiv v1 PDF](https://arxiv.org/pdf/2612.47800v1) is pinned in
+`protocol.json`. `manifest.json` pins this
 reference's version, implementation, protocol, documentation, and CSV schema.
 Python 3.11 is the repository's supported interpreter.
 

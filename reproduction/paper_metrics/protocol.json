@@ -1,8 +1,8 @@
 {
   "schema": "tower-paper-protocol-v1",
-  "paper_sha256": "90845ec48581a91b3103d8f2cec47458138e1e74c27fae8e81717f2d032e5178",
+  "paper_sha256": "1226ced9cdbcfa2a8170bcee5f34f71f9c3d49f67fa2748eae5958264ae341ec",
   "paper_title": "TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation",
-  "source": "TOWER manuscript (2026); Sections 3.3, 4.1, Appendices A, B, D, G, I",
+  "source": "arXiv:2612.47800v1 (2026); Sections 3.3, 4.1, Appendices A, B, D, G, I",
   "duration_limit_seconds": 420,
   "execution_prefix": 16,
   "trials_per_group": 10,

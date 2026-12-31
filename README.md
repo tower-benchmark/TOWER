@@ -5,6 +5,8 @@
   <p>Long-horizon tower manipulation, from atomic actions to coordinated bimanual tasks.</p>
 
   <p>
+    <a href="https://arxiv.org/abs/2612.47800">arXiv</a> ·
+    <a href="https://tower-benchmark.com">Project page</a> ·
     <a href="docs/index.md">Documentation</a> ·
     <a href="#quick-start">Quick start</a> ·
     <a href="https://huggingface.co/datasets/tower-benchmark/TOWER-Assets">Assets</a> ·
@@ -156,13 +158,31 @@ hf-assets/                  Legacy asset manifest and notices
 
 ## Paper
 
-**TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation**. Preprint link forthcoming.
+**[TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation](https://arxiv.org/abs/2612.47800)**
+
+[arXiv:2612.47800](https://arxiv.org/abs/2612.47800) · [PDF](https://arxiv.org/pdf/2612.47800) · [Project page](https://tower-benchmark.com)
 
 The paper's SIM results used its own evaluation harness, which is not part of this distribution. The [paper metrics reference](reproduction/paper_metrics) provides the metric implementation. Label paper results and public-benchmark results separately: physical scene equivalence alone does not establish equivalence of policies or evaluation protocols. See the [reproduction guidance](docs/reproduce/benchmark-2026.11.md).
 
 ## Citation
 
-Use [CITATION.cff](CITATION.cff) for citation information.
+If you use TOWER, please cite the paper. [Download BibTeX](https://tower-benchmark.com/tower.bib) or see [CITATION.cff](CITATION.cff).
+
+~~~bibtex
+@misc{tower2026,
+  title = {{TOWER}: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation},
+  author = {Mak, Chak-Wing and Yang, Zewen and Zhang, Xiaojie and
+            Zhu, Guanyu and Rui, Yuhan and Wang, Yu-Kai and
+            Wu, Yinyu and Fu, Chuyao and Ge, Kuangzhi and
+            Gao, Shengjie and Zhang, Kevin and Chi, Xiaowei and
+            Guo, Yike and Han, Sirui and Zhang, Shanghang},
+  year = {2026},
+  eprint = {2612.47800},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.47800}
+}
+~~~
 
 ## Acknowledgements
 

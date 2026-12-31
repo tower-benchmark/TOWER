@@ -1,5 +1,7 @@
 # TOWER documentation
 
+[Paper (arXiv:2612.47800)](https://arxiv.org/abs/2612.47800) · [PDF](https://arxiv.org/pdf/2612.47800) · [Project page](https://tower-benchmark.com) · [BibTeX](https://tower-benchmark.com/tower.bib)
+
 TOWER evaluates long-horizon tower manipulation policies across twelve task
 variants. Public benchmark revision **2026.11.1** uses `tower-scene-v2`: a redacted
 scene representation with unchanged physical scenes and an old-to-new scene map.
