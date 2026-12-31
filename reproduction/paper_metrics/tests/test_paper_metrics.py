@@ -14,6 +14,7 @@ from reproduction.paper_metrics.metrics import (
     aggregate,
     ccc,
     directed_mmrv,
+    legacy_task_a_sample_agreement,
     pearson,
     source_agreement,
     summarize,
@@ -234,31 +235,44 @@ def test_padding_cannot_hide_duplicate_episode_evidence():
         validate(rows, strict=False)
 
 
-def test_agreement_uses_source_labels_and_unicode_names():
+def test_agreement_uses_full_960_cohort_unicode_names_and_disturbance_tolerance():
     rows = cohort()
     ratings = []
     for r in rows:
-        if r["task"] != "A":
-            continue
-        for annotator, p in [("z", 0), ("b", r["p"]), ("a", r["p"])]:
-            ratings.append({**r, "annotator": annotator, "p": p})
+        delta_d = 3 if (r["task"] == "F" and r["domain"] == "REAL") else 2
+        for annotator, p, d in [
+            ("z", 0, 99),
+            ("b", r["p"], r["d"] + delta_d),
+            ("a", r["p"], r["d"]),
+        ]:
+            ratings.append({**r, "annotator": annotator, "p": p, "d": d})
     result = source_agreement(rows, ratings)
-    assert len(result["sample"]) == 80 and result["agreement"]["combined"]["p"] == 1
-    assert all(r["annotators"] == ["a", "b"] for r in result["sample"])
+    assert result["status"] == "complete" and len(result["episodes"]) == 960
+    assert all(r["annotators"] == ["a", "b"] for r in result["episodes"])
+    assert result["agreement"]["combined"]["p"] == 1
+    assert result["by_task"]["A"]["REAL"]["episodes"] == 80
+    assert result["by_task"]["A"]["REAL"]["d"] == 1
+    assert result["by_task"]["F"]["REAL"]["d"] == 0
+    assert result["by_task"]["F"]["SIM"]["d"] == 1
+    assert result["agreement"]["REAL"]["d"] == pytest.approx(5 / 6)
+    assert result["agreement"]["SIM"]["d"] == 1
     assert source_agreement(rows, list(reversed(ratings))) == result
     assert source_agreement(rows, [])["agreement"]["combined"]["s"] is None
     with pytest.raises(ValueError, match="Duplicate source rating"):
         source_agreement(rows, ratings + [ratings[0]])
 
+    # Historical seed-42 Task A 80-episode sampler remains available separately.
+    legacy = legacy_task_a_sample_agreement(rows, ratings)
+    assert legacy["status"] == "complete" and len(legacy["sample"]) == 80
+    assert legacy["agreement"]["combined"]["p"] == 1
 
-@pytest.mark.parametrize("missing", ["half", "one_rating", "one_field"])
-def test_agreement_requires_the_full_source_population_before_sampling(missing):
+
+@pytest.mark.parametrize("missing", ["task_b_half", "one_rating", "one_field", "missing_d"])
+def test_agreement_requires_the_full_960_source_population(missing):
     rows = cohort()
     ratings = []
     for row in rows:
         row["s"] = 0
-        if row["task"] != "A":
-            continue
         trial = int(row["episode_id"].rsplit("/", 1)[1])
         for annotator in ("a", "b"):
             ratings.append(
@@ -266,27 +280,39 @@ def test_agreement_requires_the_full_source_population_before_sampling(missing):
                     **row,
                     "annotator": annotator,
                     "p": 0 if annotator == "b" and trial >= 5 else row["p"],
+                    "d": 3 if annotator == "b" and trial >= 8 else row["d"],
                 }
             )
     complete = source_agreement(rows, ratings)
-    assert complete["status"] == "complete" and len(complete["sample"]) == 80
+    assert complete["status"] == "complete" and len(complete["episodes"]) == 960
     assert 0 < complete["agreement"]["combined"]["p"] < 1
-    if missing == "half":
-        # Removing the disagreements previously produced 100% agreement.
-        ratings = [r for r in ratings if int(r["episode_id"].rsplit("/", 1)[1]) < 5]
+    assert 0 < complete["agreement"]["combined"]["d"] < 1
+    if missing == "task_b_half":
+        ratings = [
+            r
+            for r in ratings
+            if not (r["task"] == "B" and int(r["episode_id"].rsplit("/", 1)[1]) >= 5)
+        ]
     elif missing == "one_rating":
         ratings = ratings[1:]
-    else:
+    elif missing == "one_field":
         ratings[0]["p"] = None
+    else:
+        ratings[0]["d"] = None
     result = source_agreement(rows, ratings)
     assert result["status"] == "unavailable" and result["issues"]
     assert "expected 10 eligible episodes" in result["issues"][0]
-    # No later domain is sampled from a shifted shared RNG stream.
-    assert result["sample"] == []
+    assert result["episodes"] == []
     assert all(
         domain[field] is None
         for domain in result["agreement"].values()
-        for field in ("s", "g", "p", "lhpr")
+        for field in ("s", "g", "p", "lhpr", "d")
+    )
+    assert all(
+        domain[field] is None
+        for task_domains in result["by_task"].values()
+        for domain in task_domains.values()
+        for field in ("s", "g", "p", "lhpr", "d")
     )
 
 
@@ -303,7 +329,9 @@ def test_csv_cli_exports_and_refuses_overwrite(tmp_path):
     assert summary["cohort_complete"] and not summary["historical_results_verified"]
     for field in ARTIFACTS:
         assert summary["result_to_artifact"][0][field] == rows[0][field].strip()
-    assert (out / "tables-14-17.csv").is_file()
+    assert (out / "tables-18-21.csv").is_file()
+    assert (out / "table-3-pooled-odr.csv").is_file()
+    assert (out / "table-9-source-agreement.json").is_file()
     with pytest.raises(SystemExit):
         main(["aggregate", "--episodes", str(path), "--output", str(out)])
 

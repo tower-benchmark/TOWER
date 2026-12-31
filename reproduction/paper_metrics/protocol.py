@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Fixed manuscript protocol: Appendix A Table 4 and Sections 4.1, B, G."""
+"""Fixed manuscript protocol: Appendix A Table 6 and Sections 4.1, B, G."""
 
 POLICIES = ("pi05", "starvla", "fastwam", "openwam")
 DOMAINS = ("REAL", "SIM")

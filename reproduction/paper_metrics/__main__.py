@@ -85,7 +85,7 @@ def main(argv=None):
     agg = sub.add_parser("aggregate", help="Aggregate final human episode labels")
     agg.add_argument("--episodes", type=Path, required=True)
     agg.add_argument(
-        "--ratings", type=Path, help="Optional source ratings JSONL for Table 7 procedure"
+        "--ratings", type=Path, help="Optional source ratings JSONL for Table 9 procedure"
     )
     agg.add_argument("--output", type=Path, required=True)
     agg.add_argument(
@@ -162,13 +162,13 @@ def main(argv=None):
             for field, stats in group["statistics"].items():
                 row.update({field + "_" + name: value for name, value in stats.items()})
             table.append(row)
-        write_csv(args.output / "tables-14-17.csv", table, list(table[0]))
+        write_csv(args.output / "tables-18-21.csv", table, list(table[0]))
         write_csv(
-            args.output / "table-2-pooled-odr.csv",
+            args.output / "table-3-pooled-odr.csv",
             result["pooled_model_odr"],
             ["policy", "domain", "valid_episodes", "odr", "rank"],
         )
-        write_json(args.output / "table-7-source-agreement.json", agreement)
+        write_json(args.output / "table-9-source-agreement.json", agreement)
         write_json(args.output / "result-to-artifact.json", result["result_to_artifact"])
         write_json(args.output / "annotation-status.json", result["annotation_status"])
         write_json(

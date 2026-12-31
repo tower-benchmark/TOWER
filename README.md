@@ -1,10 +1,40 @@
 <div align="center">
-  <img src="docs/assets/tower-logo-v1.png" alt="TOWER" width="720" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/tower-logo-white.png" />
+    <img src="docs/assets/tower-logo-v1.png" alt="TOWER" width="460" />
+  </picture>
 
-  <h1>TOWER: Benchmarking Bimanual Manipulation across Simulation and Reality</h1>
-  <p>Long-horizon tower manipulation, from atomic actions to coordinated bimanual tasks.</p>
+  <h1>TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation</h1>
+  <p>
+    Chak-Wing&nbsp;Mak<sup>1,3,*</sup>,
+    Zewen&nbsp;Yang<sup>1,3,*</sup>,
+    Xiaojie&nbsp;Zhang<sup>2,*,†</sup>,
+    Guanyu&nbsp;Zhu<sup>3</sup>,
+    Yuhan&nbsp;Rui<sup>3</sup>,<br>
+    Yu-Kai&nbsp;Wang<sup>1</sup>,
+    Yinyu&nbsp;Wu<sup>1</sup>,
+    Chuyao&nbsp;Fu<sup>3</sup>,
+    Kuangzhi&nbsp;Ge<sup>3</sup>,
+    Shengjie&nbsp;Gao<sup>3</sup>,<br>
+    Kevin&nbsp;Zhang<sup>1,3</sup>,
+    Xiaowei&nbsp;Chi<sup>3</sup>,
+    Yike&nbsp;Guo<sup>2</sup>,
+    Sirui&nbsp;Han<sup>2,‡</sup>,
+    Shanghang&nbsp;Zhang<sup>1,‡</sup>
+  </p>
+  <p>
+    <sup>1</sup>State Key Laboratory of Multimedia Information Processing, School of Computer Science, Peking University<br>
+    <sup>2</sup>The Hong Kong University of Science and Technology &nbsp;·&nbsp;
+    <sup>3</sup>Muka&nbsp;Robotics<br>
+    <sub>*&nbsp;Equal&nbsp;contribution &nbsp;·&nbsp; †&nbsp;Project&nbsp;leader &nbsp;·&nbsp; ‡&nbsp;Corresponding&nbsp;authors</sub>
+  </p>
+  <p>
+    <img src="docs/assets/tower-institutions.png" width="370" alt="Peking University, The Hong Kong University of Science and Technology, and Muka Robotics" />
+  </p>
 
   <p>
+    <a href="https://arxiv.org/abs/2612.47800">arXiv</a> ·
+    <a href="https://tower-benchmark.com">Project page</a> ·
     <a href="docs/index.md">Documentation</a> ·
     <a href="#quick-start">Quick start</a> ·
     <a href="https://huggingface.co/datasets/tower-benchmark/TOWER-Assets">Assets</a> ·
@@ -22,10 +52,10 @@
 </div>
 
 <p align="center">
-  <img src="docs/assets/tower-overview.jpg" width="1000" alt="Overview of TOWER from the paper: dataset and task design, the Real2Sim simulator, and the paired REAL/SIM evaluation protocol.">
+  <img src="docs/assets/tower-overview.jpg" width="1000" alt="Figure 1 of the TOWER paper: six task families across reality and aligned simulation, Real2Sim calibration, and paired REAL/SIM evaluation.">
 </p>
 
-<p align="center"><sub><b>Overview of TOWER (figure from the paper).</b> (A) Dataset scale and task design: six atomic actions compose tasks; four key moments from an eight-operation Task F (2L) episode; taller towers extend the plan from 8 to 16 operations. (B) Real2Sim scene reconstruction, camera alignment, dynamics alignment and friction calibration. (C) Paired REAL/SIM evaluation: cross-domain progress correspondence, model comparisons and similar structural failures. Numbers in the figure come from the paper's experiments. This repository provides the simulation benchmark; the demonstration dataset, Real2Sim construction tooling and real-robot evaluation are not included.</sub></p>
+<p align="center"><sub><b>TOWER overview (Figure 1 from the paper).</b> Six configurable Jenga task families across reality and aligned simulation (central Isaac Sim scene and real-task panels), supported by 12,000 training demonstrations (6,000 teleoperated real and 6,000 scripted simulated), Task F scaling from 8 to 16 planned operations across two- and three-layer towers, and paired evaluation across 48 real–sim settings (79.6% → 63.2% mean 2L → 3L LHPR; Pearson r = 0.880; normalized MMRV 0.1217). Numbers in the figure come from the paper's experiments. This repository provides the simulation benchmark; the full training cohort, Real2Sim construction tooling and real-robot evaluation are not included.</sub></p>
 
 TOWER is a robotics simulation benchmark for long-horizon bimanual tower manipulation, with six task families at two tower heights. This distribution provides fixed-scene evaluation, policy integration and operation-level scoring for public benchmark revision **2026.11.1**; see [versioning](docs/reference/versioning.md).
 
@@ -156,13 +186,31 @@ hf-assets/                  Legacy asset manifest and notices
 
 ## Paper
 
-**TOWER: Benchmarking Bimanual Manipulation across Simulation and Reality**. Preprint link forthcoming.
+**[TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation](https://arxiv.org/abs/2612.47800)**
+
+[arXiv:2612.47800](https://arxiv.org/abs/2612.47800) · [PDF](https://arxiv.org/pdf/2612.47800) · [Project page](https://tower-benchmark.com)
 
 The paper's SIM results used its own evaluation harness, which is not part of this distribution. The [paper metrics reference](reproduction/paper_metrics) provides the metric implementation. Label paper results and public-benchmark results separately: physical scene equivalence alone does not establish equivalence of policies or evaluation protocols. See the [reproduction guidance](docs/reproduce/benchmark-2026.11.md).
 
 ## Citation
 
-Use [CITATION.cff](CITATION.cff) for citation information.
+If you use TOWER, please cite the paper. [Download BibTeX](https://tower-benchmark.com/tower.bib) or see [CITATION.cff](CITATION.cff).
+
+~~~bibtex
+@misc{tower2026,
+  title = {{TOWER}: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation},
+  author = {Mak, Chak-Wing and Yang, Zewen and Zhang, Xiaojie and
+            Zhu, Guanyu and Rui, Yuhan and Wang, Yu-Kai and
+            Wu, Yinyu and Fu, Chuyao and Ge, Kuangzhi and
+            Gao, Shengjie and Zhang, Kevin and Chi, Xiaowei and
+            Guo, Yike and Han, Sirui and Zhang, Shanghang},
+  year = {2026},
+  eprint = {2612.47800},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.47800}
+}
+~~~
 
 ## Acknowledgements
 

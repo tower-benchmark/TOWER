@@ -53,7 +53,7 @@ def validate(rows, *, strict=True):
             raise ValueError(f"Validity must be explicit for {key}")
         ng, np = TASKS[task]["counts"][layers]
         if (row.get("planned_g"), row.get("planned_p")) != (ng, np):
-            raise ValueError(f"Planned counts disagree with Table 4: {key}")
+            raise ValueError(f"Planned counts disagree with Table 6: {key}")
         for field in ("planned_g", "planned_p"):
             if type(row[field]) is not int:
                 raise ValueError(f"{field} must be an integer: {key}")
@@ -275,12 +275,7 @@ def summarize(rows, *, strict=True):
     }
 
 
-def source_agreement(rows, ratings):
-    """Appendix B.2: seed-42 sample; deterministic sort then a single RNG stream.
-
-    Sampling order is explicitly versioned here; original selected identities are
-    needed to establish identity with the historical Table 7 sample.
-    """
+def _index_source_ratings(rows, ratings):
     episodes = {identity(r): r for r in rows}
     by_episode = defaultdict(list)
     seen = set()
@@ -300,6 +295,93 @@ def source_agreement(rows, ratings):
             ):
                 raise ValueError(f"Invalid source {field}: {key}")
         by_episode[key].append(rating)
+    return episodes, by_episode
+
+
+def _summarize_agreement_slice(selected, required, fields):
+    return {
+        "episodes": len(selected),
+        **{
+            f: statistics.mean(r[f] for r in selected) if len(selected) == required else None
+            for f in fields
+        },
+    }
+
+
+def source_agreement(rows, ratings):
+    """Appendix B.2 / Table 9: pre-adjudication agreement across all 960 evaluated episodes.
+
+    Selects the first two annotators in Unicode name order per episode before inspecting
+    scores, computes exact agreement on s, g, p, and LHPR, and computes disturbance
+    agreement using |D_1 - D_2| <= 2. Exports per-task (80 REAL, 80 SIM) and overall
+    (480 REAL, 480 SIM, 960 combined) summaries.
+    """
+    episodes, by_episode = _index_source_ratings(rows, ratings)
+    fields = ("s", "g", "p", "lhpr", "d")
+    candidate_records = []
+    unavailable = []
+    for domain in DOMAINS:
+        for task in TASKS:
+            for policy in POLICIES:
+                for layers in (2, 3):
+                    group_pairs = []
+                    for key, episode in sorted(episodes.items()):
+                        if key[:4] != (policy, task, layers, domain) or not episode["valid"]:
+                            continue
+                        rr = sorted(by_episode[key], key=lambda r: r["annotator"])
+                        # Select first two names before considering their scores.
+                        if len(rr) >= 2 and all(
+                            r.get(f) is not None for r in rr[:2] for f in LABELS
+                        ):
+                            a, b = rr[0], rr[1]
+                            group_pairs.append(
+                                {
+                                    **dict(zip(IDENTITY, key)),
+                                    "annotators": [a["annotator"], b["annotator"]],
+                                    "s": a["s"] == b["s"],
+                                    "g": a["g"] == b["g"],
+                                    "p": a["p"] == b["p"],
+                                    "lhpr": a["g"] + a["p"] == b["g"] + b["p"],
+                                    "d": abs(a["d"] - b["d"]) <= 2,
+                                }
+                            )
+                    if len(group_pairs) != TRIALS_PER_GROUP:
+                        unavailable.append(
+                            f"{domain}/{policy}/{task}{layers}: expected {TRIALS_PER_GROUP} "
+                            f"eligible episodes, found {len(group_pairs)}"
+                        )
+                    candidate_records.extend(group_pairs)
+    paired = [] if unavailable else candidate_records
+    by_task = {}
+    for task in TASKS:
+        by_task[task] = {}
+        for domain in (*DOMAINS, "combined"):
+            selected = [
+                r
+                for r in paired
+                if r["task"] == task and (domain == "combined" or r["domain"] == domain)
+            ]
+            required = 160 if domain == "combined" else 80
+            by_task[task][domain] = _summarize_agreement_slice(selected, required, fields)
+    overall = {}
+    for domain in (*DOMAINS, "combined"):
+        selected = [r for r in paired if domain == "combined" or r["domain"] == domain]
+        required = 960 if domain == "combined" else 480
+        overall[domain] = _summarize_agreement_slice(selected, required, fields)
+    return {
+        "status": "unavailable" if unavailable else "complete",
+        "protocol": "table-9-full-960",
+        "disturbance_tolerance": 2,
+        "issues": unavailable,
+        "episodes": paired,
+        "by_task": by_task,
+        "agreement": overall,
+    }
+
+
+def legacy_task_a_sample_agreement(rows, ratings):
+    """Historical seed-42 Task-A 80-episode sample preserved for archival comparisons."""
+    episodes, by_episode = _index_source_ratings(rows, ratings)
     sampled = []
     unavailable = []
     candidate_groups = []
@@ -311,7 +393,6 @@ def source_agreement(rows, ratings):
                     rr = sorted(by_episode[key], key=lambda r: r["annotator"])
                     if key[:4] != (policy, "A", layers, domain) or not episode["valid"]:
                         continue
-                    # Select first two names before considering their scores.
                     if len(rr) >= 2 and all(
                         r.get(f) is not None for r in rr[:2] for f in ("s", "g", "p")
                     ):
@@ -322,8 +403,6 @@ def source_agreement(rows, ratings):
                         f"eligible episodes, found {len(candidates)}"
                     )
                 candidate_groups.append(candidates)
-    # Validate all 80 candidates per domain before consuming the shared RNG.
-    # Skipping an incomplete group would also change later groups' selections.
     if not unavailable:
         rng = random.Random(42)
         for candidates in candidate_groups:
@@ -349,11 +428,7 @@ def source_agreement(rows, ratings):
     for domain in (*DOMAINS, "combined"):
         selected = [r for r in sampled if domain == "combined" or r["domain"] == domain]
         required = 80 if domain == "combined" else 40
-        out["agreement"][domain] = {
-            "episodes": len(selected),
-            **{
-                f: statistics.mean(r[f] for r in selected) if len(selected) == required else None
-                for f in ("s", "g", "p", "lhpr")
-            },
-        }
+        out["agreement"][domain] = _summarize_agreement_slice(
+            selected, required, ("s", "g", "p", "lhpr")
+        )
     return out

@@ -16,11 +16,13 @@ def main():
 
     manifest_path = ROOT / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
+    protocol = json.loads((ROOT / "protocol.json").read_text())
     version = runpy.run_path(str(ROOT / "__init__.py"))["VERSION"]
     if version == manifest["version"]:
         raise ValueError("Bump paper_metrics.VERSION before re-pinning")
     names = sorted({*manifest["files_sha256"], "annotations.py", "scoring_cli.py"})
     manifest["version"] = version
+    manifest["paper_sha256"] = protocol["paper_sha256"]
     manifest["files_sha256"] = {
         name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in names
     }
